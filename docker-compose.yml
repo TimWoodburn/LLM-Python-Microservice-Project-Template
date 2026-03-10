@@ -42,7 +42,7 @@ services:
       context: .
       dockerfile: Dockerfile.quality
     volumes:
-      - .:/app:ro
+      - .:/app
       - ./quality-output:/output
     environment:
       - OUTPUT_DIR=/output

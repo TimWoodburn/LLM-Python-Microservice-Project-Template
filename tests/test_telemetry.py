@@ -1,6 +1,7 @@
-import pytest
-from app.core.telemetry import monitor, timer
 from unittest.mock import patch
+
+from app.core.telemetry import monitor, timer
+
 
 @monitor
 def sample_function(x, y):
@@ -10,7 +11,7 @@ def test_monitor_decorator():
     with patch("app.core.telemetry.log.info") as mock_log:
         result = sample_function(2, 3)
         assert result == 5
-        
+
         # Verify that log.info was called
         mock_log.assert_called_once()
         args, kwargs = mock_log.call_args
@@ -26,7 +27,7 @@ def test_timer_context_manager():
             x = 0
             for i in range(100):
                 x += i
-        
+
         # Verify that log.info was called
         mock_log.assert_called_once()
         args, kwargs = mock_log.call_args

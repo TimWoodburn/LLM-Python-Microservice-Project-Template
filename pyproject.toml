@@ -1,6 +1,6 @@
 [project]
 name = "LLM-Python-Microservice-Project-Template"
-version = "0.6.0"
+version = "0.7.0"
 description = ""
 dependencies = [
     "structlog>=24.0",
@@ -47,7 +47,7 @@ disallow_untyped_defs = true
 disallow_incomplete_defs = true
 
 # Contextual Presets: Uncomment below if using Pydantic / FastAPI
-# plugins = ["pydantic.mypy"]
+plugins = ["pydantic.mypy"]
 
 # [tool.pydantic-mypy]
 # init_forbid_extra = true

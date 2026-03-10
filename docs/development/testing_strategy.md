@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > [Development](README.md) > Testing Strategy
-> *Version: 0.6.0 | Last Updated: 2026-03-10*
+> *Version: 0.7.0 | Last Updated: 2026-03-10*
 
 # Testing Strategy
 
