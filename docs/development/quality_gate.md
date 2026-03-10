@@ -11,15 +11,19 @@ It has no UI. It runs, produces files, and exits. Exit code `0` means all gates 
 
 ## 1. Running the Gate
 
-```bash
-docker compose --profile quality run --rm quality
-```
+The gate can be run in three modes:
 
-Artefacts are written to `./quality-output/` on the host. The directory is created automatically.
+| Mode | Command | Scope |
+|---|---|---|
+| **Unified** | `docker compose run --rm gate` | Tests + Quality (Quick) + Docs |
+| **Quick** | `docker compose --profile quality run --rm quality-check` | Ruff + Mypy only |
+| **Full** | `docker compose --profile quality run --rm quality` | The full 10-check suite (SBOM, CVE, etc.) |
 
 ---
 
 ## 2. The Ten Checks
+
+Every check is labeled in the output as either **`[STRICT]`** or **`[ADVISORY]`**.
 
 | # | Check | Tool | Artefact |
 |---|---|---|---|
@@ -177,7 +181,8 @@ Before any version tag or release:
 
 The Quality Gate has been hardened based on insights from stress-testing against vulnerability-bloated codebases:
 
-1. **Line Endings**: The `Dockerfile.quality` explicitly runs `dos2unix` against the entrypoint script. This prevents Windows host CRLF (`\r\n`) endings from causing `/usr/bin/env bash\r: No such file` errors when copying the script into the Linux container.
+1. **Multi-Stage Efficiency**: The gate now uses a multi-stage `Dockerfile` (`base` -> `tester` -> `runtime`). This ensures that the environment used for testing is exactly the same as the one used for quality verification.
+2. **Line Endings**: The build explicitly runs `dos2unix` against the entrypoint script. This prevents Windows host CRLF (`\r\n`) endings from causing `/usr/bin/env bash\r: No such file` errors when copying the script into the Linux container.
 2. **Bash Abort Traps (`set -e`)**: Tools like `radon`, `vulture`, `detect-secrets`, and `pip-licenses` are explicitly trapped with `|| true` in the entrypoint. This catches their non-zero exit codes when findings occur, satisfying `set -e` and ensuring the script continues to the CVE and SBOM generation phases instead of dying silently.
 3. **Read-Only Safeties**: The generator runs against a read-only `/app` volume. To prevent `ruff` from crashing when attempting to write AST caches, it is forced to run with `--no-cache`.
 4. **Terminal Noise Scrubbing**: Tools like `detect-secrets` occasionally emit stdout terminal warnings (e.g. if a git environment is missing) that corrupt standard JSON redirection. The gate scrubs these headers by piping the output through `sed -n '/^{/,p'`. Massive outputs from `syft`, `cyclonedx`, and `pip-audit` are additionally parsed and indented explicitly through `jq .` to ensure humans can read them.

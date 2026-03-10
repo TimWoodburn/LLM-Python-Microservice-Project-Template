@@ -59,7 +59,26 @@ docker compose --profile quality run --rm quality-check
 
 ---
 
-## 5. Performance Instrumentation
+## 5. Unified Verification (The Gate)
+
+The `gate` service is the "Single Source of Truth" for completion. It runs tests, fast-track quality checks, and documentation verification in a single pass.
+
+```bash
+# Run the complete verification suite
+docker compose run --rm gate
+```
+
+### 5.1 Granular Troubleshooting
+If the unified `gate` fails, you can break out the elements to find faults faster:
+
+1.  **Isolate Tests**: `docker compose run --rm tester`
+2.  **Isolate Quality**: `docker compose --profile quality run --rm quality-check`
+3.  **Isolate Docs**: `docker compose run --rm tester python utilities/verify_docs.py`
+4.  **Isolate Logic**: If the above pass but `gate` fails, check `docker-compose.yml` for environment or volume mismatches in the `gate` service definition.
+
+---
+
+## 6. Performance Instrumentation
 
 The template provides minimalist telemetry utilities in `app/core/telemetry.py` to measure internal logic performance.
 
@@ -93,11 +112,9 @@ def handle_request():
 
 ---
 
-## 6. Definitions of Done
+## 7. Definitions of Done
 Always refer to [LLM Preferences](../governance/llm_preferences.md) for the "Aftermath Checklist" before claiming completion.
 
 ---
-
-[Back to Development](README.md) | [Back to Documentation Index](../../README.md)
 
 [Back to Development](README.md) | [Back to Documentation Index](../../README.md)
