@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > [Development](README.md) > Utilities
-> *Version: 0.5.0 | Last Updated: 2026-03-10*
+> *Version: 0.6.0 | Last Updated: 2026-03-10*
 
 # Utility Scripts
 
