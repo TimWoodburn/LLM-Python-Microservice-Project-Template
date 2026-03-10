@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > Governance Overview
-> *Version: 1.1.1 | Last Updated: 2026-03-08*
+> *Version: 0.5.0 | Last Updated: 2026-03-10*
 
 # Governance & Policies
 

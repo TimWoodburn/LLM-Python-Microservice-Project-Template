@@ -1,9 +1,12 @@
 [project]
 name = "LLM-Python-Microservice-Project-Template"
-version = "0.1.0"
+version = "0.5.0"
 description = ""
 dependencies = [
-    "structlog>=24.0",   # Structured logging — required by app/logging/
+    "structlog>=24.0",
+    "fastapi>=0.100.0",
+    "pydantic-settings>=2.0.0",
+    "uvicorn[standard]>=0.22.0",
 ]
 
 [tool.ruff]

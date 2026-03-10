@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > [Development](README.md) > Testing Strategy
-> *Version: 1.1.1 | Last Updated: 2026-03-08*
+> *Version: 0.5.0 | Last Updated: 2026-03-10*
 
 # Testing Strategy
 
@@ -48,9 +48,9 @@ The backend test suite covers the following critical pillars:
 *   **Goal**: Verify access controls and vulnerability prevention.
 *   **Checks**: JWT validation, Role-Based Access Control (RBAC), SQL injection prevention.
 
-### E. Frontend / End-to-End (Playwright)
-*   **Goal**: Validate the full browser-to-backend user journey.
-*   **Checks**: UI state, form submissions, DOM interactions, API mocking vs. live integration.
+### E. Contract & Integration Tests
+*   **Goal**: Ensure service inter-operability and adherence to defined APIs.
+*   **Checks**: Request/Response compatibility, cross-service communication (simulated or real).
 
 ## 4. Best Practices & Conventions
 

@@ -1,11 +1,11 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > [Development](README.md) > Coding Standards
-> *Version: 1.1.1 | Last Updated: 2026-03-08*
+> *Version: 0.5.0 | Last Updated: 2026-03-10*
 
 # LLM-Python-Microservice-Project-Template Coding Standards
 
 **Authority**: This document defines the *non-negotiable* engineering standards for the LLM-Python-Microservice-Project-Template project. Code that violates these rules will be rejected by the CI pipeline.
 
-> **How to Run Checks**: See **[Frontend Code Quality](frontend_code_quality.md)** or **[Testing Strategy](testing_strategy.md)** for exact commands to run lints, types, and tests.
+> **How to Run Checks**: See **[Testing Strategy](testing_strategy.md)** for exact commands to run lints, types, and tests.
 
 ---
 
@@ -18,7 +18,7 @@ We optimize for **Readability** and **Maintainability** over cleverness. If you 
 **"Trust, but Verify."**
 Any tool or action that modifies code is considered a **Destructive Operation**.
 *   **Examples**: Auto-Formatters (Black), Dead Code Removal (Vulture/Knip), Manual Refactoring.
-*   **Must be followed by**: A dedicated Regression Test (e.g., `pytest` or `npm test`).
+*   **Must be followed by**: A dedicated Regression Test (e.g., `pytest`).
 *   **Reason**: Removing "unused" code can break dynamic imports or reflection.
 *   **Workflow**: `Modify -> Test -> Commit`.
 
@@ -105,53 +105,6 @@ LLMs frequently attempt to use obsolete Pydantic V1 APIs which will break modern
 
 ---
 
-## 3. Frontend & TypeScript Standards
-
-We prioritize **Accessibility (a11y)** and **Type Integrity**.
-
-### 3.1 Tooling Stack
-
-> For commands and full config details see **[Frontend Code Quality](frontend_code_quality.md)**.
-
-| Aspect | Tool | Config | Rule | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Style** | **Prettier 3.x** | `.prettierrc` | Run on save / pre-commit via lint-staged | ✓ Configured |
-| **Lint** | **ESLint 9.x** | `eslint.config.js` | Zero errors; `no-unused-vars` active; `no-explicit-any` warns | ✓ Configured |
-| **Types** | **TSC 5.8** | `tsconfig.app.json` | `strict: true` + `noUnusedLocals` + `noUnusedParameters`. Zero errors. | ✓ Configured |
-| **Dead Code** | **Knip 5.x** | `knip.config.ts` | No unused files or exports (Shadcn ui/ excluded) | ✓ Configured |
-| **Gate** | **Husky + lint-staged** | `.husky/pre-commit` | Blocks commits that fail Prettier, ESLint, or `tsc` | ✓ Configured |
-
-### 3.2 React Components
-*   **Functional Components Only**: No Class bindings.
-*   **Props Interface**: Must be defined immediately above the component.
-*   **Hooks**: Logic should be extracted to `use[Feature]` hooks if it exceeds 20 lines.
-
-```tsx
-// Good Component Structure
-interface Props {
-  title: string;
-  isActive?: boolean;
-}
-
-export const StatusBadge = ({ title, isActive = false }: Props) => {
-  return (
-    <div className={isActive ? "bg-green-500" : "bg-gray-500"}>
-      {title}
-    </div>
-  );
-};
-```
-
-### 3.3 TypeScript Purity
-*   **Strict Mode**: `strict: true` in `tsconfig.app.json` — all seven compiler flags active (see **[Frontend Code Quality § 3](frontend_code_quality.md#3-typescript-strict-mode)**).
-*   **No Enums**: Use Union Types instead.
-    *   *Bad*: `enum Status { Active, Inactive }`
-    *   *Good*: `type Status = 'active' | 'inactive';`
-*   **No `any`**: Use `unknown` if truly dynamic, then narrow it. The `@typescript-eslint/no-explicit-any` ESLint rule surfaces any remaining uses as warnings.
-*   **Unused params**: prefix with `_` (e.g., `_err`, `_e`) to silence the `no-unused-vars` rule when the variable must be declared but not consumed.
-
----
-
 ## 4. Testing Strategy
 
 Code without tests is **Legacy Code**.
@@ -165,9 +118,9 @@ Code without tests is **Legacy Code**.
 *   **Integration Tests**: Use the Docker container to test real flows.
 *   **Naming**: Files must be `test_*.py`. Functions must be `test_scenario_expectation`.
 
-### 4.3 Frontend (Vitest)
-*   **Behavioral**: Test what the user *sees* (`screen.getByText`), not implementation details (`wrapper.state`).
-*   **Mocking**: Mock network requests using `msw` or `vi.spyOn`.
+### 4.3 Behavioral Tests (Conceptual)
+*   **Unit Tests**: Mock external services.
+*   **Integration Tests**: Use the Docker container to test real flows.
 
 ---
 

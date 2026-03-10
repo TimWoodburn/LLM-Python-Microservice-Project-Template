@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > [Development](../development/README.md) > Networking
-> *Version: 1.1.1 | Last Updated: 2026-03-08*
+> *Version: 0.5.0 | Last Updated: 2026-03-10*
 
 # Container Networking & Service Discovery
 
@@ -19,12 +19,7 @@ If your backend needs to talk to a MinIO container named `minio` in your compose
 - **WRONG:** `endpoint_url="http://localhost:9000"`
 - **RIGHT:** `endpoint_url="http://minio:9000"`
 
-## 2. The Browser Proxy Trap
-If you are using a Frontend (React/Vue) or a Proxy (Nginx), remember:
-- **Server-side calls** (e.g., Python `requests`) use **Service Names** (`http://backend`).
-- **Client-side calls** (e.g., Browser `fetch`) use **Published Ports** (`http://localhost:8000`) or the Public Proxy URL.
-
-## 3. Environment Variable Pattern
+## 2. Environment Variable Pattern
 Always use environment variables for service URLs to allow seamless transition between local, Docker, and Production environments.
 
 ```python

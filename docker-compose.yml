@@ -35,14 +35,17 @@ services:
   # Example backend service (uncomment when building real app).
   # LOG_FORMAT=json in production so every line is a parseable JSON object.
   # SERVICE_NAME lets you identify this container in `docker compose logs`.
-  # backend:
-  #   build: .
-  #   ports:
-  #     - "8000:8000"
-  #   volumes:
-  #     - .:/app
-  #   environment:
-  #     - PYTHONPATH=/app
-  #     - LOG_FORMAT=pretty     # change to "json" in CI / production
-  #     - LOG_LEVEL=info
-  #     - SERVICE_NAME=backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.tester # Re-using tester for dev or create Dockerfile.backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_FORMAT=pretty     # Use "json" for production
+      - LOG_LEVEL=debug
+      - SERVICE_NAME=backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
