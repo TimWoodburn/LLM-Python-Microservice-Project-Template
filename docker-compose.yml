@@ -32,6 +32,22 @@ services:
     environment:
       - OUTPUT_DIR=/output
 
+  # "Fast-Track" Quality Check: Only runs Ruff and Mypy.
+  # Use this for rapid iteration before the final full gate.
+  # Usage:
+  #   docker compose --profile quality run --rm quality-check
+  quality-check:
+    profiles: ["quality"]
+    build:
+      context: .
+      dockerfile: Dockerfile.quality
+    volumes:
+      - .:/app:ro
+      - ./quality-output:/output
+    environment:
+      - OUTPUT_DIR=/output
+    command: python quality_gate.py --mode quick
+
   # Example backend service (uncomment when building real app).
   # LOG_FORMAT=json in production so every line is a parseable JSON object.
   # SERVICE_NAME lets you identify this container in `docker compose logs`.

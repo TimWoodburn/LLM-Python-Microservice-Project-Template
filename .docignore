@@ -1,0 +1,14 @@
+# .docignore - Patterns for verify_docs.py to skip
+# Support standard regex patterns
+
+# Governance leftovers
+governance/adoption_.*
+governance/llm_adoption_policy\.md
+governance/codeweaver_docs_review\.md
+
+# Deep analysis/Audit notes
+audit_scorecards/.*
+analysis/.*
+stress_test_project\.md
+feedback_review\.md
+refinement_plan\.md

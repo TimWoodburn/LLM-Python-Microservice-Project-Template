@@ -49,14 +49,49 @@ docker compose run --rm tester
 The quality gate performs linting, type checking, security scans, and SBOM generation.
 
 ```bash
-# Run the full quality gate
+# Run the full quality gate (SBOMs, CVE scans, etc.)
 docker compose --profile quality run --rm quality
+
+# Run a "Fast-Track" check (Ruff + Mypy only)
+docker compose --profile quality run --rm quality-check
 ```
 - **Output**: Reports are written to the `./quality-output/` directory on your host.
 
 ---
 
-## 5. Development Utilities
+## 5. Performance Instrumentation
+
+The template provides minimalist telemetry utilities in `app/core/telemetry.py` to measure internal logic performance.
+
+### Using the `@monitor` Decorator
+Wrap functions to automatically log their execution time.
+
+```python
+from app.core.telemetry import monitor
+
+@monitor
+async def process_data(items: list):
+    # logic here...
+    pass
+```
+
+### Using the `timer()` Context Manager
+Measure specific blocks of code within a function.
+
+```python
+from app.core.telemetry import timer
+
+def handle_request():
+    with timer("external_api_call"):
+        # call api...
+        pass
+```
+
+- **Logs**: Emits a JSON log with `event="performance_metric"`, `duration_ms`, and the name of the instrumented block/function.
+
+---
+
+## 6. Development Utilities
 
 The `Makefile` provides shortcuts if you have `ruff`, `mypy`, or `pytest` installed locally:
 

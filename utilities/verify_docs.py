@@ -14,13 +14,26 @@ IMAGE_PATTERN = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 BREADCRUMB_PATTERN = re.compile(r"^\[[^\]]+\]\(.*README\.md\) > ")
 HEADER_PATTERN = re.compile(r"^(#{1,6})\s+(.*)")
 
-# Exclusion List
-EXCLUDE_PATTERNS = [
-    r"governance/adoption_.*",
-    r"governance/llm_adoption_policy\.md",
-    r"governance/codeweaver_docs_review\.md",
-    r"audit_scorecards/.*",
-]
+# Root Directory (for .docignore)
+ROOT_DIR = DOCS_DIR.parent
+
+# Load Exclusions from .docignore
+EXCLUDE_PATTERNS = []
+docignore_path = ROOT_DIR / ".docignore"
+if docignore_path.exists():
+    with open(docignore_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#"):
+                EXCLUDE_PATTERNS.append(line)
+else:
+    # Fallback/Default exclusions if no .docignore exists
+    EXCLUDE_PATTERNS = [
+        r"governance/adoption_.*",
+        r"governance/llm_adoption_policy\.md",
+        r"governance/codeweaver_docs_review\.md",
+        r"audit_scorecards/.*",
+    ]
 
 
 def slugify(text: str) -> str:
