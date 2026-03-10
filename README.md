@@ -4,7 +4,7 @@
 
 This repository serves as a starting template for new projects primarily generated or heavily assisted by Large Language Models (LLMs). It contains boilerplate documentation, standards, and verification utilities to ensure high quality from day one.
 
-> **Note to Engineer (and LLMs):** This template is a strict, generic baseline. All execution MUST occur within Docker. Before claiming completion, you MUST follow the **Aftermath Checklist** in `docs/governance/llm_preferences.md`.
+> **Note to Engineer (and LLMs):** This template is a strict, generic baseline. All execution MUST occur within Docker. Before claiming completion, you MUST run the unified verification gate (`docker compose run --rm gate`) and follow the checklist in `docs/governance/llm_preferences.md`.
 
 ## What's Included
 

@@ -11,7 +11,7 @@ UNICODE_ICON_PATTERN = re.compile(
 )
 LINK_PATTERN = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 IMAGE_PATTERN = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
-BREADCRUMB_PATTERN = re.compile(r"^\[[^\]]+\]\(.*README\.md\) > ")
+BREADCRUMB_PATTERN = re.compile(r"^\[[^\]]+\]\(.*README\.md\)\s*>\s*")
 HEADER_PATTERN = re.compile(r"^(#{1,6})\s+(.*)")
 
 # Root Directory (for .docignore)

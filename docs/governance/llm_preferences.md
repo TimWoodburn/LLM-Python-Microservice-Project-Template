@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 0.8.0 | Last Updated: 2026-03-10*
+> *Version: 0.9.0 | Last Updated: 2026-03-10*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -41,10 +41,9 @@ Whenever you ask an LLM to generate new code, reference this document to ensure 
 
 ### 5. Transition to "Done" (Post-Action Checklist)
 Before claiming completion, you MUST:
-1.  **Run full tests**: `docker compose run --rm tester`.
-2.  **Run quality gate**: `docker compose --profile quality run --rm quality-check`.
-3.  **Refactor Docs**: Ensure `/docs` and `README.md` reflect all functional changes (Atomic Edit Mandate).
-4.  **Verify Breadcrumbs**: Ensure all documentation breadcrumbs correctly link to related pages.
+1.  **Run full verification**: `docker compose run --rm gate`.
+2.  **Refactor Docs**: Ensure `/docs` and `README.md` reflect all functional changes (Atomic Edit Mandate).
+3.  **Verify Breadcrumbs**: Ensure all documentation breadcrumbs correctly link to related pages.
 
 ## 5. Idempotency & Safety
 *   **Preserve Structure**: When regenerating a file, preserve existing structure unless explicitly instructed to refactor. Never delete or rename files unless explicitly instructed.

@@ -29,12 +29,14 @@ def separator(title: str) -> None:
     print("══════════════════════════════════════════════")
 
 
-def pass_msg(msg: str) -> None:
-    print(f"  ✓ PASS: {msg}")
+def pass_msg(msg: str, advisory: bool = False) -> None:
+    tag = "[ADVISORY]" if advisory else "[STRICT]"
+    print(f"  ✓ PASS: {tag} {msg}")
 
 
-def fail_msg(msg: str) -> None:
-    print(f"  ✗ FAIL: {msg}")
+def fail_msg(msg: str, advisory: bool = False) -> None:
+    tag = "[ADVISORY]" if advisory else "[STRICT]"
+    print(f"  ✗ FAIL: {tag} {msg}")
 
 
 def run_cmd_capture(cmd: list[str], cwd: str = "/app") -> subprocess.CompletedProcess:
@@ -144,14 +146,14 @@ def main() -> None:  # noqa: C901
     res_radon = run_cmd_capture(["radon", "cc", "/app/app", "-a", "-nb"])
     with open(f"{OUTPUT_DIR}/radon_report.txt", "w", encoding="utf-8") as f:
         f.write(res_radon.stdout)
-    pass_msg("radon (advisory)")
+    pass_msg("radon", advisory=True)
 
     # ── E. Vulture ───────────────────────────────────────────────────────────────
     separator("E. Dead Code (vulture)")
     res_vulture = run_cmd_capture(["vulture", "/app/app"])
     with open(f"{OUTPUT_DIR}/vulture_report.txt", "w", encoding="utf-8") as f:
         f.write(res_vulture.stdout)
-    pass_msg("vulture (advisory)")
+    pass_msg("vulture", advisory=True)
 
     # ── F. pip-audit ─────────────────────────────────────────────────────────────
     if is_quick:

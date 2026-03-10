@@ -69,3 +69,22 @@ services:
       - LOG_LEVEL=debug
       - SERVICE_NAME=backend
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # ── Unified Gate ────────────────────────────────────────────────────────────
+  # The Single Source of Truth for "Done". Runs tests, quality, and docs verification.
+  # Usage:
+  #   docker compose run --rm gate
+  gate:
+    build:
+      context: .
+      target: tester
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+    command: >
+      sh -c "
+      echo '--- 1. Running Tests ---' && pytest &&
+      echo '\n--- 2. Running Quality Gate (Quick) ---' && python quality_gate.py --mode quick &&
+      echo '\n--- 3. Verifying Documentation ---' && python utilities/verify_docs.py
+      "

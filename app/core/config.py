@@ -10,7 +10,7 @@ class Settings(BaseSettings):
 
     # Core Settings
     PROJECT_NAME: str = "LLM-Python-Microservice"
-    VERSION: str = "0.8.0"
+    VERSION: str = "0.9.0"
     API_V1_STR: str = "/api/v1"
 
     # Infrastructure Settings
