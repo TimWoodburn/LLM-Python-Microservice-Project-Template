@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > Development Overview
-> *Version: 0.7.0 | Last Updated: 2026-03-10*
+> *Version: 0.8.0 | Last Updated: 2026-03-10*
 
 # Development Standards
 

@@ -2,7 +2,7 @@ services:
   tester:
     build:
       context: .
-      dockerfile: Dockerfile.tester
+      target: tester
     volumes:
       - .:/app
     environment:
@@ -20,12 +20,10 @@ services:
   #   docker compose --profile quality run --rm quality
   #
   # Artefacts are written to ./quality-output/ on the host.
-  # Exit 0 = all checks passed. Exit 1 = one or more failed.
   quality:
     profiles: ["quality"]
     build:
-      context: .
-      dockerfile: Dockerfile.quality
+      target: quality
     volumes:
       - .:/app:ro                        # source read-only
       - ./quality-output:/output         # artefacts written here
@@ -40,7 +38,7 @@ services:
     profiles: ["quality"]
     build:
       context: .
-      dockerfile: Dockerfile.quality
+      target: quality
     volumes:
       - .:/app
       - ./quality-output:/output
@@ -54,7 +52,13 @@ services:
   backend:
     build:
       context: .
-      dockerfile: Dockerfile.tester # Re-using tester for dev or create Dockerfile.backend
+      target: runtime
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
     ports:
       - "8000:8000"
     volumes:

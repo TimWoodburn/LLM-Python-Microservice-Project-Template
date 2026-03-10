@@ -1,5 +1,5 @@
 [LLM-Python-Microservice-Project-Template](../../README.md) > [Development](README.md) > Usage
-> *Version: 0.7.0 | Last Updated: 2026-03-10*
+> *Version: 0.8.0 | Last Updated: 2026-03-10*
 
 # Usage Guide
 
@@ -91,17 +91,13 @@ def handle_request():
 
 ---
 
-## 6. Development Utilities
+---
 
-The `Makefile` provides shortcuts if you have `ruff`, `mypy`, or `pytest` installed locally:
-
-```bash
-make help        # Show all available shortcuts
-make lint        # Run Ruff locally
-make typecheck   # Run Mypy locally
-make test        # Run Pytest locally
-```
+## 6. Definitions of Done
+Always refer to [LLM Preferences](../governance/llm_preferences.md) for the "Aftermath Checklist" before claiming completion.
 
 ---
+
+[Back to Development](README.md) | [Back to Documentation Index](../../README.md)
 
 [Back to Development](README.md) | [Back to Documentation Index](../../README.md)

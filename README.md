@@ -4,7 +4,7 @@
 
 This repository serves as a starting template for new projects primarily generated or heavily assisted by Large Language Models (LLMs). It contains boilerplate documentation, standards, and verification utilities to ensure high quality from day one.
 
-> **Note to Engineer:** This template is a strict, generic baseline. Depending on the context of your specific implementation (e.g., a heavy FastAPI web service vs. a data processing cron job), you are expected to manually amend the dependencies, adjust the Docker configuration, and supply your own organizational adoption/HR policies to suit your project.
+> **Note to Engineer (and LLMs):** This template is a strict, generic baseline. All execution MUST occur within Docker. Before claiming completion, you MUST follow the **Aftermath Checklist** in `docs/governance/llm_preferences.md`.
 
 ## What's Included
 
@@ -22,6 +22,5 @@ This repository serves as a starting template for new projects primarily generat
 * **`utilities.md`**: A guide to using the validation/metric scripts provided in the `utilities/` folder.
 
 ### 3. Utilities (`utilities/`)
-* **`verify_docs.py`**: A python script that asserts all documentation follows the documentation_standards, including link checks, mermaid checks, and structural verification.
-* **`add_version_tags.py`**: A helper script to keep document versions up-to-date.
-* **`requirements.txt`**: Python requirements for the utility scripts.
+* **`verify_docs.py`**: A python script that asserts all documentation follows the documentation_standards. (Run via `docker compose run --rm tester python utilities/verify_docs.py`).
+* **`add_version_tags.py`**: A helper script to keep document versions up-to-date. (Run via `docker compose run --rm tester python utilities/add_version_tags.py`).

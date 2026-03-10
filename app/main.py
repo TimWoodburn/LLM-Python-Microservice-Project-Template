@@ -8,6 +8,8 @@ from starlette.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
 from app.core.config import settings
+from app.logging.middleware import RequestLoggingMiddleware
+from app.logging.setup import configure_logging
 from app.repositories.mock import repo
 
 
@@ -34,12 +36,16 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 def create_app() -> FastAPI:
     """Application factory for FastAPI."""
+    configure_logging()
     application = FastAPI(
         title=settings.PROJECT_NAME,
         version=settings.VERSION,
         lifespan=lifespan,
         root_path=settings.ROOT_PATH,
     )
+
+    # Register Request Logging & Correlation ID Middleware
+    application.add_middleware(RequestLoggingMiddleware)
 
     # Set up CORS (allow-all by default in template, restrict in specialization)
     application.add_middleware(
